@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>CFBundleIdentifier</key>
+  <string>codes.mincoffical.liquidagent</string>
+  <key>CFBundleName</key>
+  <string>Liquid Agent</string>
+  <key>CFBundleDisplayName</key>
+  <string>Liquid Agent</string>
+  <key>CFBundleExecutable</key>
+  <string>Liquid Agent</string>
+  <key>CFBundleIconFile</key>
+  <string>icon</string>
+  <key>CFBundlePackageType</key>
+  <string>APPL</string>
+  <key>CFBundleShortVersionString</key>
+  <string>2.0.0</string>
+  <key>CFBundleVersion</key>
+  <string>2.0.0</string>
+  <key>CFBundleInfoDictionaryVersion</key>
+  <string>6.0</string>
+  <key>NSHumanReadableCopyright</key>
+  <string>Mincoffical</string>
+  <key>LSApplicationCategoryType</key>
+  <string>public.app-category.productivity</string>
+  <key>LSMinimumSystemVersion</key>
+  <string>12.0</string>
+  <key>NSPrincipalClass</key>
+  <string>NSApplication</string>
+  <key>NSHighResolutionCapable</key>
+  <true/>
+  <key>NSSupportsAutomaticGraphicsSwitching</key>
+  <true/>
+  <key>NSMicrophoneUsageDescription</key>
+  <string>Liquid Agent listens when you talk to it in voice chat or dictate a message.</string>
+  <key>NSCameraUsageDescription</key>
+  <string>Liquid Agent looks through the camera only when you turn it on in voice chat.</string>
+  <key>NSAppleEventsUsageDescription</key>
+  <string>Liquid Agent can control other apps when you ask it to.</string>
+  <key>NSAppTransportSecurity</key>
+  <dict>
+    <key>NSAllowsLocalNetworking</key>
+    <true/>
+  </dict>
+</dict>
+</plist>

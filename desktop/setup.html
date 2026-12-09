@@ -39,12 +39,11 @@
         font: 14px/1.45 -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
         user-select: none;
       }
-      /* Only this strip moves the window, so the rest of the page always takes clicks. */
+      /* Only this strip moves the window (the app watches for it), so the rest of the page always takes clicks. */
       .titlebar {
         position: fixed;
         inset: 0 0 auto 0;
         height: 38px;
-        -webkit-app-region: drag;
       }
       main {
         display: flex;
@@ -141,8 +140,7 @@
     </main>
     <script>
       const status = document.getElementById("status");
-      // The app watches the address for these, since this page has no other way to reach it.
-      const ask = (what) => (location.hash = `${what}-${Date.now()}`);
+      const ask = (what) => window.webkit?.messageHandlers?.app?.postMessage(what);
       document.getElementById("retry").onclick = () => ask("retry");
       document.getElementById("log").onclick = () => ask("log");
       window.say = (text) => (status.textContent = text);

@@ -172,25 +172,22 @@ jobs:
   mac-app:
     name: Liquid Agent Mac app (DMG)
     runs-on: macos-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: npm
-          cache-dependency-path: desktop/package-lock.json
-      - run: npm ci
-        working-directory: desktop
-      - run: node --check main.cjs
-        working-directory: desktop
-      - name: Build the app for Apple silicon and Intel, signed ad hoc
-        run: npx electron-builder --mac dmg --arm64 --x64 --publish never
-        working-directory: desktop
+      - name: Build the app (WebKit, Apple silicon and Intel in one), signed ad hoc
+        run: bash desktop/build.sh
       - name: It is a real app with the right name and icon
         run: |
           for arch in arm64 x64; do test -s "desktop/dist/Liquid-Agent-$arch.dmg"; done
-          test -x "desktop/dist/mac-arm64/Liquid Agent.app/Contents/MacOS/Liquid Agent"
-          plutil -p "desktop/dist/mac-arm64/Liquid Agent.app/Contents/Info.plist" | grep -q codes.mincoffical.liquidagent
+          app="desktop/dist/Liquid Agent.app"
+          test -x "$app/Contents/MacOS/Liquid Agent"
+          lipo -archs "$app/Contents/MacOS/Liquid Agent" | tr ' ' '\n' | sort | tr '\n' ' ' | grep -q '^arm64 x86_64 $'
+          plutil -p "$app/Contents/Info.plist" | grep -q codes.mincoffical.liquidagent
+          test -s "$app/Contents/Resources/icon.icns"
+          test -s "$app/Contents/Resources/setup.html"
+          codesign --verify "$app"
+          du -sh "$app"
       - uses: actions/upload-artifact@v4
         with:
           name: mac-app

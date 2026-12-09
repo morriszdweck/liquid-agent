@@ -2475,7 +2475,8 @@ input[type="range"] {
   /* A mirror, the way people expect to see themselves. */
   transform: scaleX(-1);
 }
-/* The Mac app: the top bars move the window, and leave room for the traffic lights. */
+/* The Mac app: the top bars move the window, and leave room for the traffic lights.
+   The older Electron app reads -webkit-app-region; the WebKit app finds the bars itself. */
 .desktop .sidebar-head,
 .desktop .topbar {
   -webkit-app-region: drag;

@@ -6,7 +6,8 @@ import "./phone.css";
 import { setUpPhone } from "./phone";
 
 // Inside the Liquid Agent Mac app the page fills the window, under the traffic lights.
-if (navigator.userAgent.includes("Electron")) document.documentElement.classList.add("desktop");
+// The app (WebKit) also adds the class itself; the older Electron app only said so in its user agent.
+if (/LiquidAgentDesktop|Electron/.test(navigator.userAgent)) document.documentElement.classList.add("desktop");
 
 // Phones and tablets: size the app to the part of the screen the keyboard leaves
 // free. iPhone shrinks only the visual viewport, so a 100dvh app would slide
