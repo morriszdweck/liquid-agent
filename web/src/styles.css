@@ -2770,6 +2770,10 @@ input[type="range"] {
   justify-content: space-between;
   gap: 12px;
 }
+/* Line "Get everything" up with the Get buttons inside the cards (card padding + border). */
+.downloads-head {
+  padding-right: 15px;
+}
 .setting {
   display: flex;
   align-items: center;

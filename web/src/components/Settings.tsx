@@ -538,7 +538,7 @@ function Downloads() {
   const missing = parts.filter((p) => p.status === "missing" || p.status === "failed").map((p) => p.id);
   return (
     <>
-      <div className="h3-row">
+      <div className="h3-row downloads-head">
         <h3>Downloads</h3>
         {missing.length > 0 && (
           <button className="btn primary" disabled={busy} onClick={() => api("POST", "/api/parts/install", { ids: ["engine", ...missing.filter((id) => id !== "engine")] }).catch(errorToast)}>

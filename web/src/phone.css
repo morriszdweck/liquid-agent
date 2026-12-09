@@ -859,6 +859,9 @@
     justify-content: flex-end;
     margin: 6px 0 4px;
   }
+  .settings-sheet .downloads-head {
+    padding-right: 16px;
+  }
   .settings-sheet .settings-body > p,
   .settings-sheet .settings-body p.muted {
     margin: 10px 16px;
