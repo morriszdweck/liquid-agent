@@ -121,6 +121,9 @@ export function VoiceView({ chatId }: { chatId?: string }) {
       }
       const msg = JSON.parse(event.data);
       switch (msg.type) {
+        case "audio.clear":
+          s.player?.flush();
+          break;
         case "ready": {
           setSessionChat(msg.chatId);
           if (msg.chatId !== chatId) history.replaceState(null, "", `#/voice/${msg.chatId}`);
