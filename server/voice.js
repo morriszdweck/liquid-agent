@@ -10,7 +10,8 @@
 // which describes the newest one; the description joins the turn as a short note.
 // Server -> browser: {type:"ready", inputRate, outputRate, chatId}, {type:"state", state},
 //                    {type:"user", text}, {type:"assistant", text}, {type:"tool", label, status},
-//                    binary PCM16 mono at outputRate, {type:"turn.done"}, {type:"error", message}.
+//                    binary PCM16 mono at outputRate, {type:"audio.clear"} to drop audio still
+//                    queued after an interruption, {type:"turn.done"}, {type:"error", message}.
 
 import WebSocket from "ws";
 import { settings } from "./core.js";

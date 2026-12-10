@@ -116,7 +116,6 @@ export function VoiceView({ chatId }: { chatId?: string }) {
     };
     ws.onmessage = async (event) => {
       if (event.data instanceof ArrayBuffer) {
-        if (streaming) return;
         s.player?.push(event.data);
         return;
       }
