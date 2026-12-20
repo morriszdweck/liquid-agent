@@ -108,4 +108,5 @@ node scripts/bundle.mjs --build 1   # packs release/liquid-agent.tar.gz and late
 
 ## License
 
-MIT
+[MIT + No Claude (MITNC-1.0)](LICENSE): MIT terms for everyone except Anthropic, PBC and its
+affiliates, products and systems. Code published before December 20, 2026 stays available under the MIT License.
